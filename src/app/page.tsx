@@ -66,10 +66,38 @@ export default function Home() {
                 <span className="text-secondary font-bold tracking-[0.3em] text-[10px] uppercase">{t("hero.subtitle")}</span>
               </div>
 
-              <h1 className="text-6xl md:text-8xl font-black leading-[0.88] mb-6 tracking-tighter text-white">
-                {t("hero.title")}<br />
-                <span className="text-white/20" style={{ WebkitTextStroke: "1.5px var(--foreground)" }}>{t("hero.titleAccent")}</span>{" "}
-                {t("hero.titleEnd")}
+              <h1 className="text-6xl md:text-8xl font-black leading-[0.85] mb-8 tracking-tighter relative group">
+                <motion.span 
+                  className="block text-[#050505] drop-shadow-[0_2px_10px_rgba(255,255,255,0.2)]"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                >
+                  {t("hero.title")}
+                </motion.span>
+                <div className="flex items-center flex-wrap gap-x-4">
+                  <motion.span 
+                    className="text-white/10" 
+                    style={{ WebkitTextStroke: "1.5px currentColor" }}
+                    whileHover={{ scale: 1.05, color: "var(--primary)" }}
+                  >
+                    {t("hero.titleAccent")}
+                  </motion.span>
+                  <motion.span 
+                    className="text-[#050505] relative inline-block px-4"
+                    whileHover={{ scale: 1.02 }}
+                  >
+                    {t("hero.titleEnd")}
+                    {/* Light blue line decoration */}
+                    <motion.div 
+                      className="absolute -inset-x-2 -inset-y-1 border-2 border-primary/40 rounded-xl -z-10 bg-primary/5 shadow-[0_0_20px_rgba(0,195,255,0.15)]"
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ delay: 0.6 }}
+                      whileHover={{ borderColor: "var(--primary)", scale: 1.05, boxShadow: "0 0 30px rgba(0,195,255,0.3)" }}
+                    />
+                  </motion.span>
+                </div>
               </h1>
 
               <p className="text-base md:text-lg text-white/70 mb-10 max-w-lg leading-relaxed font-medium">
@@ -144,8 +172,16 @@ export default function Home() {
         {/* Social bar */}
         <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden lg:flex flex-col space-y-6 z-20">
           {socialLinks.map((s, i) => (
-            <Link key={i} href={s.href} className="text-foreground/25 hover:text-primary transition-colors">
-              <s.icon className="w-4 h-4" />
+            <Link 
+              key={i} 
+              href={s.href} 
+              className="group relative w-11 h-11 rounded-full border border-primary/30 flex items-center justify-center text-foreground/40 transition-all duration-300 hover:border-primary hover:text-primary hover:bg-primary/10 overflow-hidden"
+            >
+              <s.icon className="w-4 h-4 relative z-10" />
+              {/* Bright light hover effect */}
+              <div className="absolute inset-0 bg-white/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 shadow-[0_0_20px_rgba(0,195,255,0.4)] opacity-0 group-hover:opacity-100 transition-opacity" />
             </Link>
           ))}
           <div className="w-[1px] h-14 bg-foreground/10 mx-auto mt-2" />
