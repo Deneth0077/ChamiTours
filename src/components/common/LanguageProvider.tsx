@@ -22,6 +22,7 @@ const translations: Record<Language, Record<string, string>> = {
         "nav.tours": "TOURS",
         "nav.packages": "PACKAGES",
         "nav.gallery": "GALLERY",
+        "nav.blogs": "BLOG",
         "nav.contact": "CONTACT",
         "nav.bookNow": "BOOK NOW",
 
@@ -71,6 +72,7 @@ const translations: Record<Language, Record<string, string>> = {
         "nav.tours": "TOUREN",
         "nav.packages": "PAKETE",
         "nav.gallery": "GALERIE",
+        "nav.blogs": "BLOG",
         "nav.contact": "KONTAKT",
         "nav.bookNow": "JETZT BUCHEN",
 

@@ -25,6 +25,7 @@ export default function Navbar() {
     { label: t("nav.tours"), href: "/tours" },
     { label: t("nav.packages"), href: "/packages" },
     { label: t("nav.gallery"), href: "/gallery" },
+    { label: t("nav.blogs"), href: "/blogs" },
     { label: t("nav.contact"), href: "/contact" },
   ];
 

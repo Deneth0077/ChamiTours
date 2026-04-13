@@ -443,8 +443,97 @@ export default function AdminDashboard() {
                          </div>
                     )}
 
-                    {/* Other tabs would go here similarly with CRUD functionality */}
-                    {activeTab !== "dashboard" && activeTab !== "tours" && activeTab !== "gallery" && (
+                    {/* ── Blogs Management ── */}
+                    {activeTab === "blogs" && (
+                        <div className="space-y-10">
+                            {/* Add Blog Form */}
+                            <div className="bg-[#0f0f0f] border border-white/5 p-10 rounded-[2.5rem]">
+                                <h3 className="text-xl font-black mb-8">Publish a New Blog Story</h3>
+                                <form onSubmit={async (e) => {
+                                    e.preventDefault();
+                                    const form = e.target as HTMLFormElement;
+                                    const data = {
+                                        title: (form.elements.namedItem("title") as HTMLInputElement).value,
+                                        excerpt: (form.elements.namedItem("excerpt") as HTMLInputElement).value,
+                                        content: (form.elements.namedItem("content") as HTMLTextAreaElement).value,
+                                        image: (form.elements.namedItem("image") as HTMLInputElement).value,
+                                        author: (form.elements.namedItem("author") as HTMLInputElement).value || "ChamiTours",
+                                    };
+                                    const res = await fetch("/api/blogs", {
+                                        method: "POST",
+                                        headers: { "Content-Type": "application/json" },
+                                        body: JSON.stringify(data),
+                                    });
+                                    if (res.ok) { form.reset(); fetchData(); }
+                                    else { alert("Failed to publish blog."); }
+                                }} className="space-y-5">
+                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                                        <div className="space-y-2">
+                                            <label className="text-[10px] font-black tracking-widest text-white/20 uppercase ml-2">Blog Title *</label>
+                                            <input name="title" required className="w-full bg-white/5 border border-white/5 rounded-2xl px-6 py-3.5 text-sm focus:outline-none focus:border-primary/50" placeholder="e.g. Top 5 Wildlife Moments in Yala" />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <label className="text-[10px] font-black tracking-widest text-white/20 uppercase ml-2">Author</label>
+                                            <input name="author" className="w-full bg-white/5 border border-white/5 rounded-2xl px-6 py-3.5 text-sm focus:outline-none focus:border-primary/50" placeholder="ChamiTours (default)" />
+                                        </div>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-[10px] font-black tracking-widest text-white/20 uppercase ml-2">Cover Image URL *</label>
+                                        <input name="image" required className="w-full bg-white/5 border border-white/5 rounded-2xl px-6 py-3.5 text-sm focus:outline-none focus:border-primary/50" placeholder="https://images.unsplash.com/..." />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-[10px] font-black tracking-widest text-white/20 uppercase ml-2">Short Excerpt (shown in card preview)</label>
+                                        <input name="excerpt" className="w-full bg-white/5 border border-white/5 rounded-2xl px-6 py-3.5 text-sm focus:outline-none focus:border-primary/50" placeholder="A brief 1-2 sentence summary of this article..." />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-[10px] font-black tracking-widest text-white/20 uppercase ml-2">Full Content *</label>
+                                        <textarea name="content" required rows={12} className="w-full bg-white/5 border border-white/5 rounded-2xl px-6 py-4 text-sm resize-none focus:outline-none focus:border-primary/50 leading-relaxed" placeholder="Write the full blog story here. Use line breaks for paragraphs..." />
+                                    </div>
+                                    <button className="w-full py-4 bg-primary text-black font-black tracking-widest uppercase rounded-2xl shadow-lg hover:scale-[1.01] transition-all">
+                                        Publish Story
+                                    </button>
+                                </form>
+                            </div>
+
+                            {/* Blog List */}
+                            <div className="space-y-5">
+                                <h3 className="text-xl font-black">Published Stories ({blogs.length})</h3>
+                                {blogs.length === 0 && (
+                                    <p className="text-white/10 text-center py-16 border border-dashed border-white/5 rounded-3xl">No blog posts yet. Publish your first story above.</p>
+                                )}
+                                {blogs.map((blog: any) => (
+                                    <div key={blog._id} className="bg-[#0f0f0f] border border-white/5 rounded-[2rem] overflow-hidden group hover:border-white/10 transition-all flex gap-0 h-32">
+                                        <div className="w-40 h-full relative overflow-hidden flex-shrink-0">
+                                            <img src={blog.image} alt={blog.title} className="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
+                                        </div>
+                                        <div className="flex-1 p-6 flex flex-col justify-between overflow-hidden">
+                                            <div>
+                                                <h4 className="text-base font-black tracking-tighter uppercase leading-none mb-1 truncate">{blog.title}</h4>
+                                                <p className="text-white/30 text-[10px] font-bold tracking-widest uppercase mb-1">{blog.author} · {new Date(blog.createdAt).toLocaleDateString()}</p>
+                                                <p className="text-white/20 text-xs line-clamp-1">{blog.excerpt || blog.content?.substring(0, 100)}</p>
+                                            </div>
+                                            <div className="flex space-x-2">
+                                                <button
+                                                    onClick={async () => {
+                                                        if (confirm("Delete this blog post?")) {
+                                                            await fetch(`/api/blogs/${blog._id}`, { method: "DELETE" });
+                                                            fetchData();
+                                                        }
+                                                    }}
+                                                    className="h-9 px-4 rounded-xl bg-red-500/10 text-red-500/40 hover:text-red-500 transition-colors cursor-pointer flex items-center justify-center text-[10px] font-black tracking-widest uppercase gap-1"
+                                                >
+                                                    <Trash2 className="w-3.5 h-3.5" /> Delete
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Other unimplemented tabs */}
+                    {activeTab !== "dashboard" && activeTab !== "tours" && activeTab !== "gallery" && activeTab !== "blogs" && (
                          <div className="flex flex-col items-center justify-center py-20 text-center text-white/20">
                             <Clock className="w-12 h-12 mb-4 animate-pulse opacity-50" />
                             <h3 className="text-2xl font-black uppercase tracking-tighter">Syncing Modules...</h3>

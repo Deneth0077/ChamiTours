@@ -7,6 +7,7 @@ import { Play, ArrowRight, Instagram, Twitter, Facebook, PlayCircle, Star, Messa
 import { useLanguage } from "@/components/common/LanguageProvider";
 import { useState } from "react";
 import VideoModal from "@/components/common/VideoModal";
+import { FAQSchema } from "@/components/common/SchemaMarkup";
 
 export default function Home() {
   const { t } = useLanguage();
@@ -26,6 +27,16 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
+      {/* ─── FAQ Structured Data for Google Rich Snippets ─── */}
+      <FAQSchema faqs={[
+        { question: "What tours does ChamiTours offer in Hambantota?", answer: "ChamiTours offers wildlife safaris in Yala National Park, whale watching in Mirissa, birdwatching at Bundala National Park, Kataragama temple tours, Rekawa turtle watching, and beach excursions from Hambantota, Southern Sri Lanka." },
+        { question: "Which is the best season for whale watching in Mirissa?", answer: "The best time for whale watching in Mirissa is November to April, when blue whales and sperm whales are commonly spotted in the waters off Southern Sri Lanka." },
+        { question: "Do ChamiTours guides speak German?", answer: "Yes! ChamiTours offers tours with German-speaking guides available on request. We cater specifically to German-speaking travelers visiting Hambantota and Southern Sri Lanka." },
+        { question: "How many leopards are in Yala National Park?", answer: "Yala National Park is home to approximately 35 wild leopards, giving it one of the highest leopard densities in the world. Our expert guides know the best spots to find them." },
+        { question: "How do I book a tour with ChamiTours?", answer: "You can book a tour with ChamiTours by filling out our online booking form, contacting us via WhatsApp at +94771234567, or emailing hello@chamitours.com. We respond within a few hours." },
+        { question: "Are ChamiTours tours suitable for families with children?", answer: "Absolutely! Many of our tours are family-friendly including the Yala safari, Rekawa turtle watching, Ridiyagama Safari Park, and beach day trips. We customize tours for families." },
+      ]} />
+
       <VideoModal
         isOpen={isVideoModalOpen}
         onClose={() => setIsVideoModalOpen(false)}
