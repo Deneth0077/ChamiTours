@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";
 import { Package } from "@/models";
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         await connectToDatabase();
-        const pkg = await Package.findById(params.id);
+        const { id } = await params;
+        const pkg = await Package.findById(id);
         if (!pkg) return NextResponse.json({ error: "Package not found" }, { status: 404 });
         return NextResponse.json(pkg);
     } catch (error) {
@@ -13,11 +14,12 @@ export async function GET(request: Request, { params }: { params: { id: string }
     }
 }
 
-export async function PUT(request: Request, { params }: { params: { id: string } }) {
+export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         await connectToDatabase();
+        const { id } = await params;
         const data = await request.json();
-        const pkg = await Package.findByIdAndUpdate(params.id, data, { new: true });
+        const pkg = await Package.findByIdAndUpdate(id, data, { new: true });
         if (!pkg) return NextResponse.json({ error: "Package not found" }, { status: 404 });
         return NextResponse.json(pkg);
     } catch (error) {
@@ -25,10 +27,11 @@ export async function PUT(request: Request, { params }: { params: { id: string }
     }
 }
 
-export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         await connectToDatabase();
-        const pkg = await Package.findByIdAndDelete(params.id);
+        const { id } = await params;
+        const pkg = await Package.findByIdAndDelete(id);
         if (!pkg) return NextResponse.json({ error: "Package not found" }, { status: 404 });
         return NextResponse.json({ message: "Package deleted successfully" });
     } catch (error) {

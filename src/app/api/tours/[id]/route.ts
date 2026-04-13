@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";
 import { Tour } from "@/models";
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         await connectToDatabase();
-        const tour = await Tour.findById(params.id);
+        const { id } = await params;
+        const tour = await Tour.findById(id);
         if (!tour) return NextResponse.json({ error: "Tour not found" }, { status: 404 });
         return NextResponse.json(tour);
     } catch (error) {
@@ -13,11 +14,12 @@ export async function GET(request: Request, { params }: { params: { id: string }
     }
 }
 
-export async function PUT(request: Request, { params }: { params: { id: string } }) {
+export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         await connectToDatabase();
+        const { id } = await params;
         const data = await request.json();
-        const tour = await Tour.findByIdAndUpdate(params.id, data, { new: true });
+        const tour = await Tour.findByIdAndUpdate(id, data, { new: true });
         if (!tour) return NextResponse.json({ error: "Tour not found" }, { status: 404 });
         return NextResponse.json(tour);
     } catch (error) {
@@ -25,10 +27,11 @@ export async function PUT(request: Request, { params }: { params: { id: string }
     }
 }
 
-export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         await connectToDatabase();
-        const tour = await Tour.findByIdAndDelete(params.id);
+        const { id } = await params;
+        const tour = await Tour.findByIdAndDelete(id);
         if (!tour) return NextResponse.json({ error: "Tour not found" }, { status: 404 });
         return NextResponse.json({ message: "Tour deleted successfully" });
     } catch (error) {
